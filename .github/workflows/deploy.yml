@@ -1,0 +1,18 @@
+name: CD - Deploy to Server
+
+on:
+  workflow_run:
+    workflows: ["Docker Build"]
+    types:
+      - completed
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    steps:
+      - name: Deploy to server
+        run: |
+          echo "Deploy step - manual deployment used due to PAT limitations"
+          echo "Server: 192.168.56.101"
+          echo "Path: /home/deployer/deploy/is-stack"
